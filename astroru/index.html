@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astroru</title>
+<meta name="claude:search" content="Landing page for Astroru, a downloader app. Shows download buttons for Android, Windows, macOS and Linux, a sample download queue, features, how it works and an FAQ. Editable single-file website template with a config block at the bottom.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: split hero (pitch left, live queue right), then platform strip, features grid, 3-step flow, FAQ.
+   EDIT HERE: change the tokens below to restyle the whole site. */
+:root {
+  --bg: #F2F4F8;
+  --surface: #FFFFFF;
+  --fg: #0D1220;
+  --muted: #566078;
+  --line: #D8DDE8;
+  --accent: #1E4DFF;
+  --accent-fg: #FFFFFF;
+  --signal: #E8590C;
+  --ok: #178A4B;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A0E19; --surface: #121828; --fg: #E8ECF6; --muted: #98A1B8; --line: #232B40;
+    --accent: #6F8CFF; --accent-fg: #0A0E19; --signal: #FF8A4C; --ok: #4CC38A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A0E19; --surface: #121828; --fg: #E8ECF6; --muted: #98A1B8; --line: #232B40;
+  --accent: #6F8CFF; --accent-fg: #0A0E19; --signal: #FF8A4C; --ok: #4CC38A; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* header */
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 22px; text-decoration: none; }
+.brand svg { width: 28px; height: 28px; }
+nav.links { display: flex; align-items: center; gap: 22px; font-size: 15px; flex-wrap: wrap; }
+nav.links a { text-decoration: none; color: var(--muted); }
+nav.links a:hover { color: var(--fg); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn:hover { filter: brightness(1.06); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 48px 64px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin-top: 14px; }
+.hero p.lead { color: var(--muted); font-size: 18px; max-width: 46ch; margin: 20px 0 28px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.fine { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
+.queue { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.queue-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.urlbar { display: flex; gap: 8px; margin-bottom: 14px; }
+.urlbar input { flex: 1; min-width: 0; font: 14px var(--font-mono); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.urlbar button { font: 600 14px var(--font-body); padding: 10px 14px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+.item { padding: 12px 0; border-top: 1px solid var(--line); }
+.item-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.item-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.item-meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.bar { height: 6px; border-radius: 3px; background: var(--line); margin-top: 8px; overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; }
+.item.done .bar > span { background: var(--ok); }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 20ch; }
+section .sub { color: var(--muted); max-width: 54ch; margin: 12px 0 0; }
+.grid { display: grid; gap: 16px; margin-top: 32px; }
+.platforms { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.plat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; }
+.plat:hover { border-color: var(--accent); }
+.plat strong { font-family: var(--font-display); font-size: 20px; }
+.plat .label { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.plat .go { color: var(--accent); font-weight: 600; font-size: 14px; }
+.features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; }
+.feature h3 { font-size: 19px; margin-bottom: 6px; }
+.feature p { margin: 0; color: var(--muted); font-size: 15px; }
+.steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.step { border-left: 2px solid var(--accent); padding-left: 16px; }
+.step .label { color: var(--signal); }
+.step h3 { font-size: 20px; margin: 6px 0; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+details { border-top: 1px solid var(--line); padding: 16px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+details p { color: var(--muted); margin: 10px 0 0; max-width: 62ch; }
+.faq { margin-top: 28px; }
+footer { border-top: 1px solid var(--line); padding-block: 32px 48px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+footer p { margin: 0; max-width: 60ch; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 24px 40px; }
+  .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .features, .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) { .platforms { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Astroru home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="var(--accent)"/><ellipse cx="16" cy="16" rx="13" ry="5.5" stroke="var(--fg)" stroke-width="2" transform="rotate(-25 16 16)"/><circle cx="27" cy="10" r="2.2" fill="var(--signal)"/></svg>
+      <span data-cfg="name">Astroru</span>
+    </a>
+    <nav class="links">
+      <a href="#download">Download</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="label">Version <span data-cfg="version">0.1.0</span> · Android · Windows · macOS · Linux</span>
+        <h1 data-cfg="headline">Save it before the site is gone.</h1>
+        <p class="lead" data-cfg="lead">Astroru is a fast, no-clutter downloader. Paste a link, choose a format, and keep your own copy, with a queue that resumes when your connection drops.</p>
+        <div class="cta">
+          <a class="btn primary" href="#download">Get Astroru</a>
+          <a class="btn" data-dl="store" href="#">Open in the store</a>
+        </div>
+        <p class="fine">Only download content you own or have permission to save.</p>
+      </div>
+
+      <div class="queue" aria-label="Example download queue">
+        <div class="queue-head">
+          <strong>Queue</strong>
+          <span class="label">Example data</span>
+        </div>
+        <form class="urlbar" id="urlform">
+          <input id="urlinput" type="text" placeholder="Paste a link here" aria-label="Link to download">
+          <button type="submit">Add</button>
+        </form>
+        <div id="items">
+          <div class="item" data-pct="64" data-size="48.2" data-speed="3.4">
+            <div class="item-top"><span class="item-name">lecture-recording-week-3.mp4</span><span class="item-meta">64%</span></div>
+            <div class="bar"><span style="width:64%"></span></div>
+          </div>
+          <div class="item" data-pct="31" data-size="12.8" data-speed="1.9">
+            <div class="item-top"><span class="item-name">podcast-episode-48.mp3</span><span class="item-meta">31%</span></div>
+            <div class="bar"><span style="width:31%"></span></div>
+          </div>
+          <div class="item done">
+            <div class="item-top"><span class="item-name">family-photos-2019.zip</span><span class="item-meta">Done · 212 MB</span></div>
+            <div class="bar"><span style="width:100%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="download">
+      <span class="label">Download</span>
+      <h2>Pick your platform</h2>
+      <p class="sub">Free to install. Each button below points to the link you set in the config at the bottom of this file.</p>
+      <div class="grid platforms">
+        <a class="plat" data-dl="android" href="#"><strong>Android</strong><span class="label">APK · Android 8+</span><span class="go">Download →</span></a>
+        <a class="plat" data-dl="windows" href="#"><strong>Windows</strong><span class="label">Installer · Windows 10+</span><span class="go">Download →</span></a>
+        <a class="plat" data-dl="mac" href="#"><strong>macOS</strong><span class="label">DMG · macOS 12+</span><span class="go">Download →</span></a>
+        <a class="plat" data-dl="linux" href="#"><strong>Linux</strong><span class="label">AppImage · x86_64</span><span class="go">Download →</span></a>
+      </div>
+    </section>
+
+    <section id="features">
+      <span class="label">Features</span>
+      <h2>Small app, solid downloads</h2>
+      <div class="grid features">
+        <div class="feature"><h3>Resumes after a drop</h3><p>Lose Wi-Fi halfway through a large file and Astroru picks up from the last byte, not from zero.</p></div>
+        <div class="feature"><h3>Queue and schedule</h3><p>Line up as many links as you like and set how many run at once, so your connection stays usable.</p></div>
+        <div class="feature"><h3>Choose the format</h3><p>Pick video quality or audio only before you save, and see the file size first.</p></div>
+        <div class="feature"><h3>Batch links</h3><p>Paste a whole list at once. Astroru checks each one and skips duplicates.</p></div>
+        <div class="feature"><h3>No account</h3><p>Install it and use it. Nothing to sign up for, and no history leaves your device.</p></div>
+        <div class="feature"><h3>Clean interface</h3><p>One screen, one queue, dark and light themes that follow your system.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <span class="label">How it works</span>
+      <h2>Three steps, in this order</h2>
+      <div class="grid steps">
+        <div class="step"><span class="label">Step 1</span><h3>Paste a link</h3><p>Copy the address of the page or file and paste it into the box.</p></div>
+        <div class="step"><span class="label">Step 2</span><h3>Choose a format</h3><p>Select quality and file type. Astroru shows the size before it starts.</p></div>
+        <div class="step"><span class="label">Step 3</span><h3>Save a copy</h3><p>Watch the queue fill. The finished file lands in your downloads folder.</p></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <span class="label">FAQ</span>
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Is Astroru free?</summary><p>Yes. Replace this answer with your own pricing once you decide.</p></details>
+        <details><summary>Which sites does it work with?</summary><p>List the sites and file types you support here. Keep it accurate, since sites change often.</p></details>
+        <details><summary>Is it legal to use?</summary><p>Downloading content you own, or that the owner has allowed you to save, is fine. You are responsible for following the terms of the sites you use and the law where you live.</p></details>
+        <details><summary>Where do my files go?</summary><p>Straight to your device's downloads folder. Astroru does not upload your files or links anywhere.</p></details>
+        <details><summary>How do I report a bug?</summary><p>Email <span data-cfg="contact">hello@astroru.st</span> with your device, app version and the link that failed.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year">2026</span> <span data-cfg="name">Astroru</span> · <span data-cfg="domain">astroru.st</span>. Astroru is not affiliated with any site it can download from.</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+</div>
+
+<script>
+/* ============ EDIT THIS BLOCK ============
+   Change the text and links here. Anything left as "#" stays inactive. */
+var CONFIG = {
+  name: "Astroru",
+  domain: "astroru.st",
+  version: "0.1.0",
+  headline: "Save it before the site is gone.",
+  lead: "Astroru is a fast, no-clutter downloader. Paste a link, choose a format, and keep your own copy, with a queue that resumes when your connection drops.",
+  contact: "hello@astroru.st",
+  downloads: {
+    android: "#",   /* e.g. https://astroru.st/files/astroru.apk */
+    windows: "#",   /* e.g. https://astroru.st/files/astroru-setup.exe */
+    mac: "#",       /* e.g. https://astroru.st/files/astroru.dmg */
+    linux: "#",     /* e.g. https://astroru.st/files/astroru.AppImage */
+    store: "#"      /* Play Store / App Store listing URL once you have one */
+  }
+};
+/* ========================================= */
+
+(function () {
+  var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  q("[data-cfg]").forEach(function (el) {
+    var k = el.getAttribute("data-cfg");
+    if (CONFIG[k]) el.textContent = CONFIG[k];
+  });
+  q("[data-dl]").forEach(function (el) {
+    var url = CONFIG.downloads[el.getAttribute("data-dl")];
+    if (url && url !== "#") { el.setAttribute("href", url); }
+    else { el.setAttribute("href", "#download"); el.setAttribute("title", "Link not set yet"); }
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.title = CONFIG.name;
+
+  /* sample queue animation */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick() {
+    q("#items .item[data-pct]").forEach(function (it) {
+      var p = parseFloat(it.getAttribute("data-pct"));
+      p = Math.min(100, p + Math.random() * 2.2);
+      it.setAttribute("data-pct", p);
+      var bar = it.querySelector(".bar > span"), meta = it.querySelector(".item-meta");
+      bar.style.width = p + "%";
+      if (p >= 100) { it.classList.add("done"); it.removeAttribute("data-pct"); meta.textContent = "Done · " + it.getAttribute("data-size") + " MB"; }
+      else { meta.textContent = Math.round(p) + "% · " + it.getAttribute("data-speed") + " MB/s"; }
+    });
+  }
+  if (!reduce) setInterval(tick, 900);
+
+  document.getElementById("urlform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("urlinput"), v = input.value.trim();
+    if (!v) return;
+    var name = v.replace(/^https?:\/\//, "").split(/[?#]/)[0];
+    var div = document.createElement("div");
+    div.className = "item";
+    div.setAttribute("data-pct", "2"); div.setAttribute("data-size", "20.0"); div.setAttribute("data-speed", "2.6");
+    div.innerHTML = '<div class="item-top"><span class="item-name"></span><span class="item-meta">2%</span></div><div class="bar"><span style="width:2%"></span></div>';
+    div.querySelector(".item-name").textContent = name;
+    document.getElementById("items").insertBefore(div, document.getElementById("items").firstChild);
+    input.value = "";
+  });
+})();
+</script>
+</body>
+</html>
